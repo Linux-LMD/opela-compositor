@@ -13,7 +13,7 @@ path = "src/main.rs"
 [dependencies]
 opela.workspace = true
 # `opela` dépend de Slint sans fonctionnalité : `std` est requis pour le compiler (le compositeur n'a pas d'interface).
-slint = { workspace = true, features = ["std", "compat-1-2"] }
+slint.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 bitflags = "2"
