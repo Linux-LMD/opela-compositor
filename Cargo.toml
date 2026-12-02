@@ -1,0 +1,38 @@
+[package]
+name = "opela-compositor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Compositeur Wayland d'Opela sur smithay (fenêtre imbriquée ou DRM/libinput, xdg-shell, layer-shell, XWayland)"
+
+[[bin]]
+name = "opela-compositor"
+path = "src/main.rs"
+
+[dependencies]
+opela.workspace = true
+# `opela` dépend de Slint sans fonctionnalité : `std` est requis pour le compiler (le compositeur n'a pas d'interface).
+slint = { workspace = true, features = ["std", "compat-1-2"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true
+bitflags = "2"
+xcursor = "0.3"
+smithay-drm-extras = "0.1"
+
+[dependencies.smithay]
+version = "0.7"
+default-features = false
+features = [
+    "backend_winit",
+    "backend_drm",
+    "backend_gbm",
+    "backend_egl",
+    "backend_libinput",
+    "backend_udev",
+    "backend_session_libseat",
+    "renderer_gl",
+    "wayland_frontend",
+    "desktop",
+    "xwayland",
+]
